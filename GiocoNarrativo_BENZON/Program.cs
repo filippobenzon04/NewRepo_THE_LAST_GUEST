@@ -9,20 +9,48 @@ namespace GiocoNarrativo_BENZON
     {
         static void Main()
         {
+            int rigiocare;
+
             Console.ForegroundColor = ConsoleColor.Red;
-            
+
             Intro inizio = new Intro();
             inizio.Title();
             inizio.startIntro();
 
-            Console.Write("\x1b[2J\x1b[3J\x1b[H");     
-            Console.Clear();    
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+            Console.Clear();
 
-            inizio.Title();         
+            inizio.Title();
 
-            Story racconto = new Story();
-            racconto.startStory();
+            Mike M = new Mike();
+            Story racconto = new Story(M);
+            racconto.startStoryA();
 
-        } 
+            Console.Write("Vuoi rigiocare?\n" +
+                "1) SI\n" +
+                "2) NO\n");
+            Console.WriteLine();
+
+            while (!int.TryParse(Console.ReadLine(), out rigiocare) && rigiocare != 1 && rigiocare != 2)
+            {
+                Console.WriteLine("\nDigita 1 oppure 2:");
+            }
+
+            if (rigiocare == 1)
+            {
+                Console.Write("\x1b[2J\x1b[3J\x1b[H");
+                Console.Clear();
+
+                inizio.Title();
+                racconto.startStoryA();
+            }
+            else
+            {
+                Console.WriteLine("\nGrazie per aver giocato!! :D");
+                return;
+            }
+
+
+        }
     }
 }
